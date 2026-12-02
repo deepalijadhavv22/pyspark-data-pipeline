@@ -1,0 +1,22 @@
+# Pipeline configuration. Relative paths are resolved from the project root.
+
+spark:
+  app_name: pyspark-data-pipeline
+  master: "local[*]"        # set to null when submitting to a cluster (spark-submit sets it)
+  conf:
+    spark.sql.shuffle.partitions: 8
+    spark.driver.memory: 2g
+
+paths:
+  raw_orders: data/raw/orders.csv
+  raw_customers: data/raw/customers.csv
+  raw_products: data/raw/products.json
+  bronze: output/bronze
+  silver: output/silver
+  quarantine: output/quarantine
+  gold: output/gold
+
+quality:
+  fail_on_error: true
+  # Stop the run if more than this share of order rows is quarantined.
+  max_quarantine_ratio: 0.3
